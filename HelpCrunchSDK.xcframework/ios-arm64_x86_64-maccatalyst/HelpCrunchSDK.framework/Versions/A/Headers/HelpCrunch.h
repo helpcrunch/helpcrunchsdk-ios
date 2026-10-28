@@ -63,7 +63,7 @@ typedef NS_ENUM(NSUInteger, HCSState) {
     HCSHiddenState
 };
 
-static NSString * _Nonnull const HCSSDKVersion = @"4.5.5";
+static NSString * _Nonnull const HCSSDKVersion = @"4.5.7";
 
 typedef void (^HCSCompletionHandler)(NSError * _Nullable error);
 
@@ -143,6 +143,9 @@ typedef void (^HCSCompletionHandler)(NSError * _Nullable error);
                       forURL:(NSURL * _Nonnull)url
         forceLanguageFromURL:(BOOL)forceLanguage
                   completion:(HCSCompletionHandler _Nullable)completion;
+
++ (void)setKBLanguage:(NSString * _Nonnull)languageCode;
+
 /**
  Will dismiss HelpCrunch screens if any presented.
  Completion block won't fire if no HelpCrunch screen presented. Use [isVisible] method to check.

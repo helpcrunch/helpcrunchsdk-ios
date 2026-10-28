@@ -22,7 +22,7 @@
 		</data>
 		<key>Headers/HelpCrunch.h</key>
 		<data>
-		Wr1k7F+C6dYaw/3WPCd4YhPgRx8=
+		9QfFB34RobxSmJj8XeX0cBkVfH8=
 		</data>
 		<key>HelpCrunchSDK.bundle/Assets.car</key>
 		<data>
@@ -75,7 +75,7 @@
 		</data>
 		<key>Modules/HelpCrunchSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		HuiTWWxjFY8UzOFpHJhCanIj3mE=
+		+WAIK3H0I6KlcRHEEUYPF38lB8w=
 		</data>
 		<key>Modules/HelpCrunchSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -91,11 +91,11 @@
 		</data>
 		<key>Modules/HelpCrunchSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		64eqzFObUM7rCqR5/ahHZGLODMI=
+		fzRMtUfYr6G8bzVxrPjnYUNDIqg=
 		</data>
 		<key>Modules/HelpCrunchSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		HuiTWWxjFY8UzOFpHJhCanIj3mE=
+		+WAIK3H0I6KlcRHEEUYPF38lB8w=
 		</data>
 		<key>Modules/HelpCrunchSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
@@ -111,7 +111,7 @@
 		</data>
 		<key>Modules/HelpCrunchSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		Y9XpuPekltuyuklLPkQ2ZQuY0gE=
+		xVWtKRNhNVxT82J4rk6c3IzyJZE=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -156,7 +156,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6YEJlHUtKLoSc4deXTGNpd5EBeIKVVZHCRR7kuEC5D4=
+			mGKT5RZWEEW/Hiiwq7HjC6YiVvT7b2e9zifK1FcY0DQ=
 			</data>
 		</dict>
 		<key>HelpCrunchSDK.bundle/Assets.car</key>
@@ -235,7 +235,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			I9WZFZ/xuqR4yiY4Xp9R+y9piycCiqdlbE4C0Cty3R8=
+			fm+52BW6b/8obR/YQ3lmN5+61Zi7/kHSFvhqwz6VmUY=
 			</data>
 		</dict>
 		<key>Modules/HelpCrunchSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
@@ -263,14 +263,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			q5+hbVk7SkLQ0mJ9r1xCnNqSM2Xt3Qu3gbw0znpEK5s=
+			BB1/WzLzvOTdPIkUz/LNoWy0zzAa+MyjFpZ1cFPYdd0=
 			</data>
 		</dict>
 		<key>Modules/HelpCrunchSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			I9WZFZ/xuqR4yiY4Xp9R+y9piycCiqdlbE4C0Cty3R8=
+			fm+52BW6b/8obR/YQ3lmN5+61Zi7/kHSFvhqwz6VmUY=
 			</data>
 		</dict>
 		<key>Modules/HelpCrunchSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
@@ -298,7 +298,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			QeVHLrMJIIe9ndkGAwDW+ljkvX1bqfk6px7srlA6URA=
+			2uTb5uBiNuni/CSf/K+WK3q7H1DdDOZeOuWMdEf7Tyw=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
