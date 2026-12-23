@@ -1,75 +1,40 @@
-# HelpCrunch SDK Swift Test project
+# HelpCrunch SDK Swift example
 
-This is a test project that shows how you can properly install HelpCrunch SDK v4.x into your project
+A small app that shows how to add HelpCrunch SDK 5 to an app: the setup, a signed-in user, the chat, the
+unread count, events, logout and push notifications.
 
-## Getting Started
+## Requirements
 
-These instructions will help you to install and run test project on your device or simulator.
+- Xcode 26.6 or newer, iOS 17 or newer
+- An iOS app in HelpCrunch (settings → Channels → Mobile SDK): its app ID and your organization's subdomain
 
-All necessary information and help you can find in [this documentation](https://docs.helpcrunch.com/en/ios-sdk)
+## Run
 
-### Prerequisites
+1. Clone this repository and open `Examples/DemoSwift/HelpcrunchSDKDemoSwift.xcodeproj`. There is nothing to
+   install: the project takes the SDK of this repository with Swift Package Manager.
+2. In `AppDelegate.swift`, fill in the organization (the subdomain only, `acme` for `acme.helpcrunch.com`) and
+   the app ID.
+3. Run the app. The state under the list becomes `Ready`; `InvalidConfiguration` means that one of the two is
+   still empty.
 
-First of all you need to create iOS app in your account. [Here](https://docs.helpcrunch.com/en/ios-sdk/configure-your-ios-app-in-helpcrunch) you can find help documentation how to do that. For further configuring we will need three parameters: **Organzation**, **ApplicationId** and **ApplicationSecret**. 
+In your own project, add the package by its URL instead, see [Install](../../README.md#install).
 
-### Installing
+## What to look at
 
-Just clone the project and open console. You will need [CocoaPods](https://cocoapods.org/) installed on your machine. If you still don't have it, please visit [this link](https://guides.cocoapods.org/using/getting-started.html). It will help you install CocoaPods on your machine. 
+- `AppDelegate.swift`: the setup, the signed-in user and push notifications.
+- `ViewController.swift`: opening the chat, the unread count, the SDK state, sign-in, logout, an event and the
+  widget color.
 
-After that just open in console folder with cloned project and run next command:
+The app signs in the test user at every start. To see an anonymous visitor, pass `nil` as the user of
+`HelpCrunch.initialize(with:user:)`.
 
-```
-pod install
-```
+The pre-chat form, the theme and the texts of the widget are set in HelpCrunch, not in the app.
 
-Wait until it installs all dependencies and you ready to go!
+## Push notifications
 
-## Starting the project
+Pushes need a real device, your own bundle identifier and team, and the **Push Notifications** capability
+(target → Signing & Capabilities). Upload the APNs certificate as described in [Push](../../README.md#push).
 
-Now you can open
-```HelpcrunchSDKDemoSwift.xcworkspace```
+## Moving from 4.x
 
-This is our test project. Open **AppDelegate.h**. Here we are setting up and configuring SDK in the setupHelpcrunch(:)] method.
-
-First of all you need to set **Organzation**, **ApplicationId** and **ApplicationSecret**, which you got from creating iOS app in your HelpCrunch account, to appropriate variables:
-```
-    let organization: String = ""
-    let applicationId: String = ""
-    let applicationSecret: String = "" 
- ```
-
-Thats all, now you can launch your app and play with HelpCrunch chat.
-
-### Logout
-
-We created HCSUser at the start of the application so even if you try to logout - nothing happens. If you want to play with logout, comment or delete next lines:
-```
-    let user = HCSUser()
-    user.userId = "testId"
-    user.name = "SDK Test User"
-    user.company = "Company LTD"
-```
-
-and change initialization method to:
-```
-    HelpCrunch.initWith(configuration,
-                        user: nil) { (error) in
-                            print("End of SDK initialization")
-    }
-```
-
-## Prechat form screen
-
-If you want to try pre chat form, where you ask user to provide some information, check this method in ViewController.m:
-```
-    @IBAction func preformSwitchChanged(_ sender: Any)
-```
-
-In this method you can see how you can set attributes that will be asked in pre chat form. For more information, please check [this link](https://docs.helpcrunch.com/ios-sdk/chat-widget-welcome-screen-ios).
-
-## Theming
-
-You can check our standard and dark themes simply by clicking on them in the main menu before you start chat. If you want to play with custom theme, that we provided for you as example, check this method in ViewController.m:
-```
-    func setCustomTheme()
-```
+See [Migration from 4.x](../../README.md#migration-from-4x).

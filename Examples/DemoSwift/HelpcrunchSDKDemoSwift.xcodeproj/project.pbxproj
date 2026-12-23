@@ -3,287 +3,163 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		93CD3BFDE53CE87E80DECF91 /* Pods_HelpcrunchSDKDemoSwift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F3A750C1120D6713A7B07170 /* Pods_HelpcrunchSDKDemoSwift.framework */; };
-		C31353F32248373C004B303B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C31353F22248373C004B303B /* AppDelegate.swift */; };
-		C31353F52248373C004B303B /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C31353F42248373C004B303B /* ViewController.swift */; };
-		C31353F82248373C004B303B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C31353F62248373C004B303B /* Main.storyboard */; };
-		C31353FA2248373D004B303B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C31353F92248373D004B303B /* Assets.xcassets */; };
-		C31353FD2248373D004B303B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C31353FB2248373D004B303B /* LaunchScreen.storyboard */; };
-		C3BE015B288EB87D0040F75A /* PushDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3BE015A288EB87D0040F75A /* PushDelegate.swift */; };
+		4F37E5F987D2F2379F3CB688 /* HelpCrunchSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 8B22669D97C9FADD30BBF158 /* HelpCrunchSDK */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A2C0376D739B43BC230F4CF1 /* Pods-HelpcrunchSDKDemoSwift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HelpcrunchSDKDemoSwift.release.xcconfig"; path = "Pods/Target Support Files/Pods-HelpcrunchSDKDemoSwift/Pods-HelpcrunchSDKDemoSwift.release.xcconfig"; sourceTree = "<group>"; };
-		C169F7B6CB272E2F0512A25E /* Pods-HelpcrunchSDKDemoSwift.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HelpcrunchSDKDemoSwift.debug.xcconfig"; path = "Pods/Target Support Files/Pods-HelpcrunchSDKDemoSwift/Pods-HelpcrunchSDKDemoSwift.debug.xcconfig"; sourceTree = "<group>"; };
-		C31353EF2248373C004B303B /* HelpcrunchSDKDemoSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HelpcrunchSDKDemoSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C31353F22248373C004B303B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		C31353F42248373C004B303B /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		C31353F72248373C004B303B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		C31353F92248373D004B303B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		C31353FC2248373D004B303B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		C31353FE2248373D004B303B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		C3BE015A288EB87D0040F75A /* PushDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushDelegate.swift; sourceTree = "<group>"; };
-		F3A750C1120D6713A7B07170 /* Pods_HelpcrunchSDKDemoSwift.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_HelpcrunchSDKDemoSwift.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD8AE588CC7B3D1FD1ABDDD4 /* HelpcrunchSDKDemoSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HelpcrunchSDKDemoSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F2AF71A32F5BF0FB8947D088 /* Exceptions for "HelpcrunchSDKDemoSwift" folder in "HelpcrunchSDKDemoSwift" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = AA5BE7BFD97B52004DE6075A /* HelpcrunchSDKDemoSwift */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E7B9CFED5A22633F93C593E1 /* HelpcrunchSDKDemoSwift */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F2AF71A32F5BF0FB8947D088 /* Exceptions for "HelpcrunchSDKDemoSwift" folder in "HelpcrunchSDKDemoSwift" target */,
+			);
+			path = HelpcrunchSDKDemoSwift;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		C31353EC2248373C004B303B /* Frameworks */ = {
+		348A1C7467405863B2057C2F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				93CD3BFDE53CE87E80DECF91 /* Pods_HelpcrunchSDKDemoSwift.framework in Frameworks */,
+				4F37E5F987D2F2379F3CB688 /* HelpCrunchSDK in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		947587404D6539E61C6A2129 /* Pods */ = {
+		79B0877EE08DDC5425544761 = {
 			isa = PBXGroup;
 			children = (
-				C169F7B6CB272E2F0512A25E /* Pods-HelpcrunchSDKDemoSwift.debug.xcconfig */,
-				A2C0376D739B43BC230F4CF1 /* Pods-HelpcrunchSDKDemoSwift.release.xcconfig */,
-			);
-			name = Pods;
-			sourceTree = "<group>";
-		};
-		C31353E62248373C004B303B = {
-			isa = PBXGroup;
-			children = (
-				C31353F12248373C004B303B /* HelpcrunchSDKDemoSwift */,
-				C31353F02248373C004B303B /* Products */,
-				947587404D6539E61C6A2129 /* Pods */,
-				CB4E02E56751259BF14D22A6 /* Frameworks */,
+				E7B9CFED5A22633F93C593E1 /* HelpcrunchSDKDemoSwift */,
+				CBF6E9A59204B0380CBFCCC7 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		C31353F02248373C004B303B /* Products */ = {
+		CBF6E9A59204B0380CBFCCC7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C31353EF2248373C004B303B /* HelpcrunchSDKDemoSwift.app */,
+				FD8AE588CC7B3D1FD1ABDDD4 /* HelpcrunchSDKDemoSwift.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		C31353F12248373C004B303B /* HelpcrunchSDKDemoSwift */ = {
-			isa = PBXGroup;
-			children = (
-				C31353F22248373C004B303B /* AppDelegate.swift */,
-				C31353F42248373C004B303B /* ViewController.swift */,
-				C3BE015A288EB87D0040F75A /* PushDelegate.swift */,
-				C31353F62248373C004B303B /* Main.storyboard */,
-				C31353F92248373D004B303B /* Assets.xcassets */,
-				C31353FB2248373D004B303B /* LaunchScreen.storyboard */,
-				C31353FE2248373D004B303B /* Info.plist */,
-			);
-			path = HelpcrunchSDKDemoSwift;
-			sourceTree = "<group>";
-		};
-		CB4E02E56751259BF14D22A6 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				F3A750C1120D6713A7B07170 /* Pods_HelpcrunchSDKDemoSwift.framework */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		C31353EE2248373C004B303B /* HelpcrunchSDKDemoSwift */ = {
+		AA5BE7BFD97B52004DE6075A /* HelpcrunchSDKDemoSwift */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C31354012248373D004B303B /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoSwift" */;
+			buildConfigurationList = 483E042BB268195F6BA0A54F /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoSwift" */;
 			buildPhases = (
-				DCFC4CFB7ABC97AE22BDE4FD /* [CP] Check Pods Manifest.lock */,
-				C31353EB2248373C004B303B /* Sources */,
-				C31353EC2248373C004B303B /* Frameworks */,
-				C31353ED2248373C004B303B /* Resources */,
-				6AF39FAA32F1719847576048 /* [CP] Embed Pods Frameworks */,
+				45AE3DF7C24FD359BCEC5A7F /* Sources */,
+				348A1C7467405863B2057C2F /* Frameworks */,
+				F6A9D037F18AA1922CB2F3F1 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				E7B9CFED5A22633F93C593E1 /* HelpcrunchSDKDemoSwift */,
+			);
 			name = HelpcrunchSDKDemoSwift;
+			packageProductDependencies = (
+				8B22669D97C9FADD30BBF158 /* HelpCrunchSDK */,
+			);
 			productName = HelpcrunchSDKDemoSwift;
-			productReference = C31353EF2248373C004B303B /* HelpcrunchSDKDemoSwift.app */;
+			productReference = FD8AE588CC7B3D1FD1ABDDD4 /* HelpcrunchSDKDemoSwift.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		C31353E72248373C004B303B /* Project object */ = {
+		89CAE41CEE1C37BD755118E3 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 1010;
-				LastUpgradeCheck = 1010;
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2660;
 				ORGANIZATIONNAME = helpcrunch;
-				TargetAttributes = {
-					C31353EE2248373C004B303B = {
-						CreatedOnToolsVersion = 10.1;
-					};
-				};
 			};
-			buildConfigurationList = C31353EA2248373C004B303B /* Build configuration list for PBXProject "HelpcrunchSDKDemoSwift" */;
-			compatibilityVersion = "Xcode 9.3";
+			buildConfigurationList = 1792EC820A77727A080C5D10 /* Build configuration list for PBXProject "HelpcrunchSDKDemoSwift" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = C31353E62248373C004B303B;
-			productRefGroup = C31353F02248373C004B303B /* Products */;
+			mainGroup = 79B0877EE08DDC5425544761;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9A6039D53CA2B8C254690BEB /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CBF6E9A59204B0380CBFCCC7 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				C31353EE2248373C004B303B /* HelpcrunchSDKDemoSwift */,
+				AA5BE7BFD97B52004DE6075A /* HelpcrunchSDKDemoSwift */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		C31353ED2248373C004B303B /* Resources */ = {
+		F6A9D037F18AA1922CB2F3F1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C31353FD2248373D004B303B /* LaunchScreen.storyboard in Resources */,
-				C31353FA2248373D004B303B /* Assets.xcassets in Resources */,
-				C31353F82248373C004B303B /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		6AF39FAA32F1719847576048 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-HelpcrunchSDKDemoSwift/Pods-HelpcrunchSDKDemoSwift-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-HelpcrunchSDKDemoSwift/Pods-HelpcrunchSDKDemoSwift-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-HelpcrunchSDKDemoSwift/Pods-HelpcrunchSDKDemoSwift-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		DCFC4CFB7ABC97AE22BDE4FD /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-HelpcrunchSDKDemoSwift-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
-		C31353EB2248373C004B303B /* Sources */ = {
+		45AE3DF7C24FD359BCEC5A7F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C31353F52248373C004B303B /* ViewController.swift in Sources */,
-				C3BE015B288EB87D0040F75A /* PushDelegate.swift in Sources */,
-				C31353F32248373C004B303B /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		C31353F62248373C004B303B /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				C31353F72248373C004B303B /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-		C31353FB2248373D004B303B /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				C31353FC2248373D004B303B /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
-		C31353FF2248373D004B303B /* Debug */ = {
+		32C970AA8B5EC2FD334E8A94 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -291,97 +167,63 @@
 			};
 			name = Debug;
 		};
-		C31354002248373D004B303B /* Release */ = {
+		61B80DA028641426B84D0F49 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		C31354022248373D004B303B /* Debug */ = {
+		FEEC63D1BCE6D46BFDEC631B /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C169F7B6CB272E2F0512A25E /* Pods-HelpcrunchSDKDemoSwift.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HelpcrunchSDKDemoSwift/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.helpcrunch.sdk.HelpcrunchSDKDemoSwift;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		C31354032248373D004B303B /* Release */ = {
+		C138C19804907C96B44BD1CA /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A2C0376D739B43BC230F4CF1 /* Pods-HelpcrunchSDKDemoSwift.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HelpcrunchSDKDemoSwift/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.helpcrunch.sdk.HelpcrunchSDKDemoSwift;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -389,25 +231,39 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C31353EA2248373C004B303B /* Build configuration list for PBXProject "HelpcrunchSDKDemoSwift" */ = {
+		1792EC820A77727A080C5D10 /* Build configuration list for PBXProject "HelpcrunchSDKDemoSwift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C31353FF2248373D004B303B /* Debug */,
-				C31354002248373D004B303B /* Release */,
+				32C970AA8B5EC2FD334E8A94 /* Debug */,
+				61B80DA028641426B84D0F49 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C31354012248373D004B303B /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoSwift" */ = {
+		483E042BB268195F6BA0A54F /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoSwift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C31354022248373D004B303B /* Debug */,
-				C31354032248373D004B303B /* Release */,
+				FEEC63D1BCE6D46BFDEC631B /* Debug */,
+				C138C19804907C96B44BD1CA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9A6039D53CA2B8C254690BEB /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8B22669D97C9FADD30BBF158 /* HelpCrunchSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HelpCrunchSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = C31353E72248373C004B303B /* Project object */;
+	rootObject = 89CAE41CEE1C37BD755118E3 /* Project object */;
 }

@@ -34,27 +34,15 @@
                                     <outlet property="delegate" destination="BYZ-38-t0r" id="iFs-BB-B76"/>
                                 </connections>
                             </tableView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Enable prechat form" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BtX-lb-DDC">
-                                <rect key="frame" x="20" y="304" width="155" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="jbz-pY-cOO">
-                                <rect key="frame" x="306" y="299" width="51" height="31"/>
-                                <connections>
-                                    <action selector="preformSwitchChanged:" destination="BYZ-38-t0r" eventType="valueChanged" id="x93-Pf-71l"/>
-                                </connections>
-                            </switch>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pbT-eD-gmH">
-                                <rect key="frame" x="20" y="386" width="335" height="30"/>
+                                <rect key="frame" x="20" y="325" width="335" height="30"/>
                                 <state key="normal" title="Launch chat"/>
                                 <connections>
                                     <action selector="buttonLaunchTouched:" destination="BYZ-38-t0r" eventType="touchUpInside" id="8zt-iJ-VOg"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="A7c-qi-uJK">
-                                <rect key="frame" x="20" y="426" width="335" height="30"/>
+                                <rect key="frame" x="20" y="365" width="335" height="30"/>
                                 <state key="normal" title="Logout">
                                     <color key="titleColor" red="1" green="0.14913141730000001" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </state>
@@ -63,13 +51,13 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SDK State:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aFr-RX-7Av">
-                                <rect key="frame" x="20" y="345" width="83" height="21"/>
+                                <rect key="frame" x="20" y="284" width="83" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Idle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="60s-2Q-F7v">
-                                <rect key="frame" x="111" y="345" width="31" height="21"/>
+                                <rect key="frame" x="111" y="284" width="31" height="21"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
@@ -81,29 +69,24 @@
                             <constraint firstItem="A7c-qi-uJK" firstAttribute="top" secondItem="pbT-eD-gmH" secondAttribute="bottom" constant="10" id="5JX-2P-kSW"/>
                             <constraint firstItem="jsx-eW-wZD" firstAttribute="centerX" secondItem="6Tk-OE-BBY" secondAttribute="centerX" id="5r3-wf-zs8"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="A7c-qi-uJK" secondAttribute="trailing" constant="20" id="7DD-wB-Wgp"/>
-                            <constraint firstItem="BtX-lb-DDC" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="Bso-hV-Ftl"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="jbz-pY-cOO" secondAttribute="trailing" constant="20" id="EWr-sV-IHV"/>
-                            <constraint firstItem="jbz-pY-cOO" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="BtX-lb-DDC" secondAttribute="trailing" constant="8" symbolic="YES" id="Ny4-jv-ZIu"/>
                             <constraint firstItem="pbT-eD-gmH" firstAttribute="top" secondItem="aFr-RX-7Av" secondAttribute="bottom" constant="20" id="PTl-ua-1yv"/>
                             <constraint firstItem="60s-2Q-F7v" firstAttribute="leading" secondItem="aFr-RX-7Av" secondAttribute="trailing" constant="8" id="QBQ-U4-k59"/>
                             <constraint firstItem="aFr-RX-7Av" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="Zxh-Xx-kqE"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="60s-2Q-F7v" secondAttribute="trailing" constant="20" id="sTa-Te-tR1"/>
                             <constraint firstItem="60s-2Q-F7v" firstAttribute="centerY" secondItem="aFr-RX-7Av" secondAttribute="centerY" id="ag9-kV-Wvi"/>
-                            <constraint firstItem="aFr-RX-7Av" firstAttribute="top" secondItem="BtX-lb-DDC" secondAttribute="bottom" constant="20" id="hFn-NH-jgH"/>
+                            <constraint firstItem="aFr-RX-7Av" firstAttribute="top" secondItem="Ue7-k1-AjE" secondAttribute="bottom" constant="30" id="hFn-NH-jgH"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Ue7-k1-AjE" secondAttribute="trailing" id="is9-F3-Uec"/>
                             <constraint firstItem="Ue7-k1-AjE" firstAttribute="top" secondItem="jsx-eW-wZD" secondAttribute="bottom" constant="36" id="lvY-UY-kn5"/>
                             <constraint firstItem="jsx-eW-wZD" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="60" id="oW1-BP-M7E"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="pbT-eD-gmH" secondAttribute="trailing" constant="20" id="sAB-E5-6aC"/>
-                            <constraint firstItem="BtX-lb-DDC" firstAttribute="centerY" secondItem="jbz-pY-cOO" secondAttribute="centerY" id="ttk-L5-3O3"/>
                             <constraint firstItem="Ue7-k1-AjE" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="vMX-mT-bhg"/>
                             <constraint firstItem="pbT-eD-gmH" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="wPa-GK-uFD"/>
-                            <constraint firstItem="BtX-lb-DDC" firstAttribute="top" secondItem="Ue7-k1-AjE" secondAttribute="bottom" constant="50" id="wtL-r5-DJN"/>
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
                     <connections>
                         <outlet property="launchButton" destination="pbT-eD-gmH" id="zE9-AV-Q6B"/>
                         <outlet property="logoutButton" destination="A7c-qi-uJK" id="Yeh-SM-Qha"/>
-                        <outlet property="preformSwitch" destination="jbz-pY-cOO" id="8Eh-Bq-jih"/>
                         <outlet property="sdkStateLabel" destination="60s-2Q-F7v" id="Wdf-dN-1xy"/>
                         <outlet property="tableView" destination="Ue7-k1-AjE" id="EBy-6a-aLt"/>
                     </connections>

@@ -1,77 +1,63 @@
 #import "AppDelegate.h"
 
-// Don't forget to import HelpCrunchSDK
-#import <HelpCrunchSDK/HelpCrunch.h>
-#import <UserNotifications/UserNotifications.h>
+@import HelpCrunchSDK;
 
-// For custom UNUserNotificationCenterDelegate purpose
-#import "PushDelegate.h"
-
-@interface AppDelegate ()
-
-// For custom UNUserNotificationCenterDelegate purpose
-@property (nonatomic, strong) PushDelegate *pushDelegate;
-
-@end
+// HelpCrunch settings → Channels → Mobile SDK → your iOS app
+static NSString * const Organization = @""; // the subdomain: @"acme" for acme.helpcrunch.com
+static NSString * const AppId = @"";
 
 @implementation AppDelegate
 
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    //
-    // Your initialization code
-    // ...
-    //
-    
-    [self setupHelpcrunchWithLaunchOptions:launchOptions];
-    
-    return YES;
-}
-
-- (void)setupHelpcrunchWithLaunchOptions:(NSDictionary *)launchOptions {
-    // Yes, we want receive push notifications from HelpCruch
-    [HelpCrunch registerForRemoteNotifications];
-    
-    // If you want to use your own UNUserNotificationCenterDelegate
-    // uncomment this method.
-//    [HelpCrunch disablePushNotificationDelegate];
-    
-    // In this project, you can see PushDelegate.h/m as an example.
-    // DON'T FORGET: you need strong pointer to your Push Delegate.
-    // Uncomment these two lines:
-//    self.pushDelegate = [PushDelegate new];
-//    [UNUserNotificationCenter currentNotificationCenter].delegate = self.pushDelegate;
-    
-    NSString *organization = @"";
-    NSString *applicationId = @"";
-    NSString *applicationSecret = @"";
-
-    HCSConfiguration *configuration = [HCSConfiguration configurationForOrganization:organization
-                                                                       applicationId:applicationId
-                                                                   applicationSecret:applicationSecret];
-    
-    HCSUser *user = [HCSUser new];
++ (HCUser *)testUser {
+    HCUser *user = [HCUser new];
     user.userId = @"testId";
     user.name = @"SDK Test User";
     user.company = @"Company LTD";
-    
-    // If you want to test Welcome screen - uncomment next line
-    // [self setupWelcomeScreen:configuration];
-    
-    [HelpCrunch initWithConfiguration:configuration
-                                 user:user
-                           completion:^(NSError * _Nullable error) {
-                               NSLog(@"End of SDK initialization");
-                           }];
+    user.customData = @{@"plan": @"pro", @"seats": @5};
+    // With identity verification on, the signature your backend computes for this user:
+    // user.signature = signatureFromYourBackend;
+
+    return user;
 }
 
-- (void)setupWelcomeScreen:(HCSConfiguration *)configuration {
-    configuration.userAttributes = @[[[HCSUserAttribute alloc] initWithAttributeName:@"My custom attribute"
-                                                                         placeholder:@"Enter your something"
-                                                                            required:true]];
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    [self setupHelpCrunch];
+    [self setupPushNotifications];
+
+    return YES;
 }
 
-- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
-    [HelpCrunch setDeviceToken:deviceToken];
+- (void)setupHelpCrunch {
+    HCOptions *options = [[HCOptions alloc] initWithOrganization:Organization appId:AppId];
+    options.logLevel = HCLogLevelWarning;
+    // The look and the pre-chat form come from the HelpCrunch settings; the app can change some of them:
+    // options.chatViewType = HCChatViewTypeKbFirst;
+    // options.localization = @"de";
+
+    // Returns at once, the widget loads in the background. Pass nil for an anonymous visitor.
+    [HelpCrunch initializeWithOptions:options user:[AppDelegate testUser]];
+}
+
+- (void)setupPushNotifications {
+    // The SDK opens the chat of a tapped HelpCrunch push. Set your own UNUserNotificationCenterDelegate
+    // before this line: it keeps getting the other notifications.
+    [HelpCrunch setUseHelpCrunchPushNotificationDelegate:YES];
+
+    [HelpCrunch registerForRemoteNotificationsWithCompletion:^(NSError * _Nullable error) {
+        if (error) {
+            NSLog(@"HelpCrunch: no push notifications: %@", error.localizedDescription);
+        }
+    }];
+}
+
+- (void)application:(UIApplication *)application
+didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+    [HelpCrunch setPushToken:deviceToken];
+}
+
+- (void)application:(UIApplication *)application
+didFailToRegisterForRemoteNotificationsWithError:(NSError *)error {
+    NSLog(@"HelpCrunch: no push token: %@", error.localizedDescription);
 }
 
 @end

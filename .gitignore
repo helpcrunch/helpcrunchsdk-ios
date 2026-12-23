@@ -1,1 +1,9 @@
 .swiftpm/
+.build/
+xcuserdata/
+
+# Left by the build next to the committed HelpCrunchSDK.xcframework
+HelpCrunchSDK.zip
+checksum.txt
+*.xcarchive/
+DerivedData-*/

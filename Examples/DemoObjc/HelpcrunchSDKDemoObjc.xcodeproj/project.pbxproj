@@ -3,390 +3,222 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		C3216B55288EB26F005A9330 /* PushDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C3216B54288EB26F005A9330 /* PushDelegate.m */; };
-		C32330542247DA1700C296DD /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C32330532247DA1700C296DD /* AppDelegate.m */; };
-		C32330572247DA1700C296DD /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C32330562247DA1700C296DD /* ViewController.m */; };
-		C323305A2247DA1700C296DD /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C32330582247DA1700C296DD /* Main.storyboard */; };
-		C323305C2247DA1900C296DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C323305B2247DA1900C296DD /* Assets.xcassets */; };
-		C323305F2247DA1900C296DD /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C323305D2247DA1900C296DD /* LaunchScreen.storyboard */; };
-		C32330622247DA1900C296DD /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = C32330612247DA1900C296DD /* main.m */; };
-		ECDADC3D28F10C1BA541D90B /* Pods_HelpcrunchSDKDemoObjc.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E2E2BE775B866C7577A02A7F /* Pods_HelpcrunchSDKDemoObjc.framework */; };
+		54A2F0E6F8A6465D9CA37033 /* HelpCrunchSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 3D24BF28DB1BACA286936D97 /* HelpCrunchSDK */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		395172849C2B246360CA7EFF /* Pods-HelpcrunchSDKDemoObjc.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HelpcrunchSDKDemoObjc.debug.xcconfig"; path = "Pods/Target Support Files/Pods-HelpcrunchSDKDemoObjc/Pods-HelpcrunchSDKDemoObjc.debug.xcconfig"; sourceTree = "<group>"; };
-		8071BE97C3BDDE99468FDCA1 /* Pods-HelpcrunchSDKDemoObjc.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HelpcrunchSDKDemoObjc.release.xcconfig"; path = "Pods/Target Support Files/Pods-HelpcrunchSDKDemoObjc/Pods-HelpcrunchSDKDemoObjc.release.xcconfig"; sourceTree = "<group>"; };
-		C3216B53288EB26F005A9330 /* PushDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PushDelegate.h; sourceTree = "<group>"; };
-		C3216B54288EB26F005A9330 /* PushDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PushDelegate.m; sourceTree = "<group>"; };
-		C323304F2247DA1700C296DD /* HelpcrunchSDKDemoObjc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HelpcrunchSDKDemoObjc.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C32330522247DA1700C296DD /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
-		C32330532247DA1700C296DD /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
-		C32330552247DA1700C296DD /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
-		C32330562247DA1700C296DD /* ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
-		C32330592247DA1700C296DD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		C323305B2247DA1900C296DD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		C323305E2247DA1900C296DD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		C32330602247DA1900C296DD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		C32330612247DA1900C296DD /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		E2E2BE775B866C7577A02A7F /* Pods_HelpcrunchSDKDemoObjc.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_HelpcrunchSDKDemoObjc.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		76EDCCB02FB59ADBA20DBD27 /* HelpcrunchSDKDemoObjc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HelpcrunchSDKDemoObjc.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		6B3ED3FABBE856948CB3CEBB /* Exceptions for "HelpcrunchSDKDemoObjc" folder in "HelpcrunchSDKDemoObjc" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DF2B44A6A0FD4F98476757BF /* HelpcrunchSDKDemoObjc */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		496EB80631FDC20E7BF813CD /* HelpcrunchSDKDemoObjc */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				6B3ED3FABBE856948CB3CEBB /* Exceptions for "HelpcrunchSDKDemoObjc" folder in "HelpcrunchSDKDemoObjc" target */,
+			);
+			path = HelpcrunchSDKDemoObjc;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
-		C323304C2247DA1700C296DD /* Frameworks */ = {
+		FF92A5B7337E18216029972A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				ECDADC3D28F10C1BA541D90B /* Pods_HelpcrunchSDKDemoObjc.framework in Frameworks */,
+				54A2F0E6F8A6465D9CA37033 /* HelpCrunchSDK in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A1DF33ED6108A920429BCEB2 /* Frameworks */ = {
+		FD590A386E271289362F9272 = {
 			isa = PBXGroup;
 			children = (
-				E2E2BE775B866C7577A02A7F /* Pods_HelpcrunchSDKDemoObjc.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		C32330462247DA1700C296DD = {
-			isa = PBXGroup;
-			children = (
-				C32330512247DA1700C296DD /* HelpcrunchSDKDemoObjc */,
-				C32330502247DA1700C296DD /* Products */,
-				FAF276FA4970CC1F180D98A6 /* Pods */,
-				A1DF33ED6108A920429BCEB2 /* Frameworks */,
+				496EB80631FDC20E7BF813CD /* HelpcrunchSDKDemoObjc */,
+				DB96ABEFC624F95887003F07 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		C32330502247DA1700C296DD /* Products */ = {
+		DB96ABEFC624F95887003F07 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C323304F2247DA1700C296DD /* HelpcrunchSDKDemoObjc.app */,
+				76EDCCB02FB59ADBA20DBD27 /* HelpcrunchSDKDemoObjc.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		C32330512247DA1700C296DD /* HelpcrunchSDKDemoObjc */ = {
-			isa = PBXGroup;
-			children = (
-				C32330522247DA1700C296DD /* AppDelegate.h */,
-				C32330532247DA1700C296DD /* AppDelegate.m */,
-				C32330552247DA1700C296DD /* ViewController.h */,
-				C32330562247DA1700C296DD /* ViewController.m */,
-				C3216B53288EB26F005A9330 /* PushDelegate.h */,
-				C3216B54288EB26F005A9330 /* PushDelegate.m */,
-				C32330582247DA1700C296DD /* Main.storyboard */,
-				C323305B2247DA1900C296DD /* Assets.xcassets */,
-				C323305D2247DA1900C296DD /* LaunchScreen.storyboard */,
-				C32330602247DA1900C296DD /* Info.plist */,
-				C32330612247DA1900C296DD /* main.m */,
-			);
-			path = HelpcrunchSDKDemoObjc;
-			sourceTree = "<group>";
-		};
-		FAF276FA4970CC1F180D98A6 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				395172849C2B246360CA7EFF /* Pods-HelpcrunchSDKDemoObjc.debug.xcconfig */,
-				8071BE97C3BDDE99468FDCA1 /* Pods-HelpcrunchSDKDemoObjc.release.xcconfig */,
-			);
-			name = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		C323304E2247DA1700C296DD /* HelpcrunchSDKDemoObjc */ = {
+		DF2B44A6A0FD4F98476757BF /* HelpcrunchSDKDemoObjc */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C32330652247DA1900C296DD /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoObjc" */;
+			buildConfigurationList = 3596ED0B4A79377D1362E206 /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoObjc" */;
 			buildPhases = (
-				4872F23644BAE9C8052423FD /* [CP] Check Pods Manifest.lock */,
-				C323304B2247DA1700C296DD /* Sources */,
-				C323304C2247DA1700C296DD /* Frameworks */,
-				C323304D2247DA1700C296DD /* Resources */,
-				33759D7E8A14EF08DBB4D8B4 /* [CP] Embed Pods Frameworks */,
+				4375E816ADDD8F9705CF6911 /* Sources */,
+				FF92A5B7337E18216029972A /* Frameworks */,
+				56B21A19D2B066E391266A92 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
+			fileSystemSynchronizedGroups = (
+				496EB80631FDC20E7BF813CD /* HelpcrunchSDKDemoObjc */,
+			);
 			name = HelpcrunchSDKDemoObjc;
+			packageProductDependencies = (
+				3D24BF28DB1BACA286936D97 /* HelpCrunchSDK */,
+			);
 			productName = HelpcrunchSDKDemoObjc;
-			productReference = C323304F2247DA1700C296DD /* HelpcrunchSDKDemoObjc.app */;
+			productReference = 76EDCCB02FB59ADBA20DBD27 /* HelpcrunchSDKDemoObjc.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		C32330472247DA1700C296DD /* Project object */ = {
+		F447535A8517167AD0C8B4C7 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 1010;
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2660;
 				ORGANIZATIONNAME = helpcrunch;
-				TargetAttributes = {
-					C323304E2247DA1700C296DD = {
-						CreatedOnToolsVersion = 10.1;
-					};
-				};
 			};
-			buildConfigurationList = C323304A2247DA1700C296DD /* Build configuration list for PBXProject "HelpcrunchSDKDemoObjc" */;
-			compatibilityVersion = "Xcode 9.3";
+			buildConfigurationList = 68E7E38B1CBF07DD4BC5E661 /* Build configuration list for PBXProject "HelpcrunchSDKDemoObjc" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = C32330462247DA1700C296DD;
-			productRefGroup = C32330502247DA1700C296DD /* Products */;
+			mainGroup = FD590A386E271289362F9272;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5AAEC9BBECD7F4872B6F3E54 /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DB96ABEFC624F95887003F07 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				C323304E2247DA1700C296DD /* HelpcrunchSDKDemoObjc */,
+				DF2B44A6A0FD4F98476757BF /* HelpcrunchSDKDemoObjc */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		C323304D2247DA1700C296DD /* Resources */ = {
+		56B21A19D2B066E391266A92 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C323305F2247DA1900C296DD /* LaunchScreen.storyboard in Resources */,
-				C323305C2247DA1900C296DD /* Assets.xcassets in Resources */,
-				C323305A2247DA1700C296DD /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		33759D7E8A14EF08DBB4D8B4 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-HelpcrunchSDKDemoObjc/Pods-HelpcrunchSDKDemoObjc-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-HelpcrunchSDKDemoObjc/Pods-HelpcrunchSDKDemoObjc-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-HelpcrunchSDKDemoObjc/Pods-HelpcrunchSDKDemoObjc-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		4872F23644BAE9C8052423FD /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-HelpcrunchSDKDemoObjc-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
-		C323304B2247DA1700C296DD /* Sources */ = {
+		4375E816ADDD8F9705CF6911 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C3216B55288EB26F005A9330 /* PushDelegate.m in Sources */,
-				C32330572247DA1700C296DD /* ViewController.m in Sources */,
-				C32330622247DA1900C296DD /* main.m in Sources */,
-				C32330542247DA1700C296DD /* AppDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXVariantGroup section */
-		C32330582247DA1700C296DD /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				C32330592247DA1700C296DD /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
-		C323305D2247DA1900C296DD /* LaunchScreen.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				C323305E2247DA1900C296DD /* Base */,
-			);
-			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-/* End PBXVariantGroup section */
-
 /* Begin XCBuildConfiguration section */
-		C32330632247DA1900C296DD /* Debug */ = {
+		25673C0C66BE0642290320FC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 			};
 			name = Debug;
 		};
-		C32330642247DA1900C296DD /* Release */ = {
+		9AA89C2A095203C557B1AC77 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		C32330662247DA1900C296DD /* Debug */ = {
+		5DF6511C96AFE2CE8623B383 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 395172849C2B246360CA7EFF /* Pods-HelpcrunchSDKDemoObjc.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HelpcrunchSDKDemoObjc/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.helpcrunch.sdk.HelpcrunchSDKDemoObjc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		C32330672247DA1900C296DD /* Release */ = {
+		821D712832B4EEBC516F88EC /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8071BE97C3BDDE99468FDCA1 /* Pods-HelpcrunchSDKDemoObjc.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HelpcrunchSDKDemoObjc/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.helpcrunch.sdk.HelpcrunchSDKDemoObjc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -394,25 +226,39 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C323304A2247DA1700C296DD /* Build configuration list for PBXProject "HelpcrunchSDKDemoObjc" */ = {
+		68E7E38B1CBF07DD4BC5E661 /* Build configuration list for PBXProject "HelpcrunchSDKDemoObjc" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C32330632247DA1900C296DD /* Debug */,
-				C32330642247DA1900C296DD /* Release */,
+				25673C0C66BE0642290320FC /* Debug */,
+				9AA89C2A095203C557B1AC77 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C32330652247DA1900C296DD /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoObjc" */ = {
+		3596ED0B4A79377D1362E206 /* Build configuration list for PBXNativeTarget "HelpcrunchSDKDemoObjc" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				C32330662247DA1900C296DD /* Debug */,
-				C32330672247DA1900C296DD /* Release */,
+				5DF6511C96AFE2CE8623B383 /* Debug */,
+				821D712832B4EEBC516F88EC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5AAEC9BBECD7F4872B6F3E54 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3D24BF28DB1BACA286936D97 /* HelpCrunchSDK */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HelpCrunchSDK;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = C32330472247DA1700C296DD /* Project object */;
+	rootObject = F447535A8517167AD0C8B4C7 /* Project object */;
 }

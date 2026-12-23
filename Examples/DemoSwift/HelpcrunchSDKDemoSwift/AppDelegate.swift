@@ -1,70 +1,66 @@
 import UIKit
-
 import HelpCrunchSDK
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-    
-    var window: UIWindow?
 
-    // For custom UNUserNotificationCenterDelegate purpose
-    var pushDelegate: PushDelegate?
-    
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        //
-        // Your initialization code
-        // ...
-        //
-        
-        setupHelpcrunch(launchOptions: launchOptions)
-        
-        return true
-    }
-    
-    func setupHelpcrunch(launchOptions: [UIApplication.LaunchOptionsKey: Any]?) {
-        HelpCrunch.registerForRemoteNotifications()
-        
-        // If you want to use your own UNUserNotificationCenterDelegate
-        // uncomment this method.
-//        HelpCrunch.disablePushNotificationDelegate()
-        
-        // In this project, you can see PushDelegate.h/m as an example.
-        // DON'T FORGET: you need strong pointer to your Push Delegate.
-        // Uncomment these two lines:
-//        self.pushDelegate = PushDelegate()
-//        UNUserNotificationCenter.current().delegate = self.pushDelegate
-        
+    // HelpCrunch settings → Channels → Mobile SDK → your iOS app
+    private let organization = "" // the subdomain: "acme" for acme.helpcrunch.com
+    private let appId = ""
 
-        let organization: String = ""
-        let applicationId: String = ""
-        let applicationSecret: String = "";
-        
-        let configuration = HCSConfiguration(forOrganization: organization,
-                                             applicationId: applicationId,
-                                             applicationSecret: applicationSecret)
-        
-        // If you want to test PrechatForm screen - uncomment next line
-//        setupPrechatFormScreen(configuration: configuration)
-        
-        let user = HCSUser()
+    /// The person signed in to your app.
+    static var testUser: HCUser {
+        var user = HCUser()
         user.userId = "testId"
         user.name = "SDK Test User"
         user.company = "Company LTD"
-        
-        HelpCrunch.initWith(configuration,
-                            user: user) { (error) in
-                                print("End of SDK initialization")
+        user.customData = ["plan": "pro", "seats": 5]
+        // With identity verification on, the signature your backend computes for this user:
+        // user.signature = signatureFromYourBackend
+
+        return user
+    }
+
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        setupHelpCrunch()
+        setupPushNotifications()
+
+        return true
+    }
+
+    private func setupHelpCrunch() {
+        var options = HCOptions(organization: organization, appId: appId)
+        options.logLevel = .warning
+        // The look and the pre-chat form come from the HelpCrunch settings; the app can change some of them:
+        // options.chatViewType = .kbFirst
+        // options.localization = "de"
+
+        // Returns at once, the widget loads in the background. Pass nil for an anonymous visitor.
+        HelpCrunch.initialize(with: options, user: Self.testUser)
+    }
+
+    private func setupPushNotifications() {
+        // The SDK opens the chat of a tapped HelpCrunch push. Set your own UNUserNotificationCenterDelegate
+        // before this line: it keeps getting the other notifications.
+        HelpCrunch.setUseHelpCrunchPushNotificationDelegate(true)
+
+        Task {
+            do {
+                try await HelpCrunch.registerForRemoteNotifications()
+            } catch {
+                print("HelpCrunch: no push notifications: \(error.localizedDescription)")
+            }
         }
     }
-    
-    func setupPrechatFormScreen(configuration: HCSConfiguration) {
-        configuration.userAttributes = [HCSUserAttribute(attributeName: "My custom attribute",
-                                                         placeholder: "Enter something",
-                                                         required: true)]
+
+    func application(_ application: UIApplication,
+                     didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        HelpCrunch.setPushToken(deviceToken)
     }
-    
-    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        HelpCrunch.setDeviceToken(deviceToken)
+
+    func application(_ application: UIApplication,
+                     didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        print("HelpCrunch: no push token: \(error.localizedDescription)")
     }
 }
-

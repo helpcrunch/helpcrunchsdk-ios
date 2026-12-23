@@ -2,158 +2,132 @@ import UIKit
 import HelpCrunchSDK
 
 class ViewController: UIViewController {
-    
+
     @IBOutlet weak var launchButton: UIButton!
     @IBOutlet weak var logoutButton: UIButton!
     @IBOutlet weak var tableView: UITableView!
-    @IBOutlet weak var preformSwitch: UISwitch!
-    
     @IBOutlet weak var sdkStateLabel: UILabel!
 
+    private let actions = ["Sign in the test user", "Track an event", "Make the widget orange"]
+
     // MARK: - View methods
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        tableView.selectRow(at: IndexPath(row: 0, section: 0),
-                            animated: false,
-                            scrollPosition: .none)
-        
-        let configuration = HelpCrunch.configuration()
-        preformSwitch.isOn = configuration.userAttributes != nil
-        
+
         NotificationCenter.default.addObserver(self,
-                                               selector: #selector(updateLaunchButton),
-                                               name: .HCSUnreadChats,
+                                               selector: #selector(unreadChatsChanged),
+                                               name: .HCNewUnreadChat,
                                                object: nil)
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(updateState),
-                                               name: .HCSStateChanged,
+                                               name: .HCStateChanged,
                                                object: nil)
 
-    }
-    
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        
-        updateLaunchButton()
         updateState()
     }
 
-    @objc func updateLaunchButton() {
-        if HelpCrunch.numberOfUnreadChats() > 0 {
-            launchButton.setTitle("Launch chat (\(HelpCrunch.numberOfUnreadChats()) unread)", for: .normal)
-        } else {
-            launchButton.setTitle("Launch chat", for: .normal)
-        }
-    }
-    
-    @objc func updateState() {
-        switch HelpCrunch.state() {
-        case .idleState:
-            sdkStateLabel.text = "Idle"
-            launchButton.isEnabled = false
-        case .readyState:
-            sdkStateLabel.text = "Ready"
-            launchButton.isEnabled = true
-        case .loadingState:
-            sdkStateLabel.text = "Loading"
-            launchButton.isEnabled = false
-        case .userIsBlockedState:
-            sdkStateLabel.text = "User is Blocked"
-            launchButton.isEnabled = false
-        case .errorState:
-            sdkStateLabel.text = "Error"
-            launchButton.isEnabled = false
-        default:
-            break
-        }
-    }
-    
-    func setCustomTheme() {
-        let theme = HelpCrunch.lightTheme()
-        
-        theme.mainColor = UIColor(red: 0.90, green: 0.51, blue: 0.15, alpha: 1.0)
-        theme.sendMessageArea.sendButtonText = "Send";
+    // MARK: - HelpCrunch events
 
-        HelpCrunch.bindTheme(theme)
+    @objc private func unreadChatsChanged(_ notification: Notification) {
+        let unread = notification.userInfo?[HelpCrunch.unreadChatsKey] as? Int ?? 0
+
+        launchButton.setTitle(unread > 0 ? "Launch chat (\(unread) unread)" : "Launch chat", for: .normal)
     }
-    
+
+    @objc private func updateState() {
+        switch HelpCrunch.state {
+        case .idle:
+            sdkStateLabel.text = "Idle"
+        case .loading:
+            sdkStateLabel.text = "Loading"
+        case .ready:
+            sdkStateLabel.text = "Ready"
+        case .error:
+            // InvalidConfiguration: the organization or the app ID in AppDelegate is empty
+            sdkStateLabel.text = HelpCrunch.lastError?.code.rawValue ?? "Error"
+        case .contactBlocked:
+            sdkStateLabel.text = "Contact is blocked"
+        @unknown default:
+            sdkStateLabel.text = "Unknown"
+        }
+    }
+
     // MARK: - IBActions
 
-    @IBAction func preformSwitchChanged(_ sender: Any) {
-        let configuration = HelpCrunch.configuration()
-        
-        guard preformSwitch.isOn == true else {
-            configuration.userAttributes = nil;
-            
-            return
-        }
-        
-        configuration.userAttributes = [.init(attributeName: "My custom attribute",
-                                              placeholder: "Enter something",
-                                              required: true)]
-    }
-    
     @IBAction func buttonLaunchTouched(_ sender: UIButton) {
-        HelpCrunch.show(from: self) { (error) in
-            print("HelpCrunch is on screen")
+        Task {
+            // No need to wait for the Ready state: the chat screen waits for the widget itself
+            await HelpCrunch.openChat(from: self)
         }
     }
 
     @IBAction func buttonLogoutTouched(_ sender: UIButton) {
-        view.isUserInteractionEnabled = false
-        
-        sender.isEnabled = true
-        sender.setTitle("Please wait", for: .normal)
-        
-        HelpCrunch.logout { (error) in
-            self.view.isUserInteractionEnabled = true
-            
-            sender.isEnabled = false
-            sender.setTitle("Logout", for: .normal)
+        sender.isEnabled = false
+
+        run {
+            defer { sender.isEnabled = true }
+
+            try await HelpCrunch.logout()
+        }
+    }
+
+    // MARK: - Actions
+
+    private func signIn() {
+        run { try await HelpCrunch.userAuth(AppDelegate.testUser) }
+    }
+
+    private func trackEvent() {
+        run { try await HelpCrunch.trackEvent("demo_event", data: ["screen": "main", "items": [1, 2]]) }
+    }
+
+    private func setWidgetColor() {
+        HelpCrunch.setWidgetColor(UIColor(red: 0.90, green: 0.51, blue: 0.15, alpha: 1.0))
+    }
+
+    /// Runs an SDK call and shows why it failed.
+    private func run(_ call: @escaping @MainActor () async throws -> Void) {
+        Task { @MainActor in
+            do {
+                try await call()
+            } catch {
+                let alert = UIAlertController(title: "HelpCrunch",
+                                              message: error.localizedDescription,
+                                              preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                present(alert, animated: true)
+            }
         }
     }
 }
 
 extension ViewController: UITableViewDelegate, UITableViewDataSource {
+
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 3
+        return actions.count
     }
-    
+
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let identifier: String = "themeCell"
-    
-        var cell = tableView.dequeueReusableCell(withIdentifier: identifier)
-        
-        if cell == nil {
-            cell = UITableViewCell(style: .default, reuseIdentifier: identifier)
-        }
-        
-        switch indexPath.row {
-        case 0:
-            cell?.textLabel?.text = "Light theme"
-        case 1:
-            cell?.textLabel?.text = "Dark theme"
-        case 2:
-            cell?.textLabel?.text = "Custom theme"
-        default:
-            break;
-        }
-        
-        return cell!
+        let identifier = "actionCell"
+        let cell = tableView.dequeueReusableCell(withIdentifier: identifier)
+            ?? UITableViewCell(style: .default, reuseIdentifier: identifier)
+
+        cell.textLabel?.text = actions[indexPath.row]
+
+        return cell
     }
-    
+
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+
         switch indexPath.row {
         case 0:
-            HelpCrunch.bindTheme(HelpCrunch.lightTheme())
+            signIn()
         case 1:
-            HelpCrunch.bindTheme(HelpCrunch.darkTheme())
-        case 2:
-            setCustomTheme()
+            trackEvent()
         default:
-            break;
+            setWidgetColor()
         }
     }
 }

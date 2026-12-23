@@ -1,23 +1,484 @@
 // swift-interface-format-version: 1.0
-// swift-compiler-version: Apple Swift version 6.3.3 effective-4.2 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
-// swift-module-flags: -target x86_64-apple-ios15-macabi -enable-objc-interop -enable-library-evolution -swift-version 4.2 -Onone -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name HelpCrunchSDK
-// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
-import CoreLocation
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target x86_64-apple-ios17-macabi -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name HelpCrunchSDK
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import CoreGraphics
 import Foundation
-@_exported import HelpCrunchSDK
-import ImageIO
-import Security
-
+import Network
+import QuickLook
 import Swift
 import UIKit
+import UniformTypeIdentifiers
+import UserNotifications
+import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-extension UIKit.UIImage {
-  public class func gifImageWithData(_ data: Foundation.Data) -> UIKit.UIImage?
-  public class func gifImageWithURL(_ gifUrl: Swift.String) -> UIKit.UIImage?
-  public class func gifImageWithName(_ name: Swift.String) -> UIKit.UIImage?
+import os
+public struct HCChatMessage : Swift.Sendable, Swift.Equatable {
+  public let chat: Swift.String?
+  public let id: Swift.String?
+  public let cid: Swift.String?
+  public let authorName: Swift.String?
+  public let text: Swift.String?
+  public let time: Foundation.Date?
+  public var file: Any? {
+    get
+  }
+  public static func == (a: HelpCrunchSDK.HCChatMessage, b: HelpCrunchSDK.HCChatMessage) -> Swift.Bool
 }
-extension UIKit.UIDevice {
-  @_Concurrency.MainActor @preconcurrency public static let modelName: Swift.String
+extension HelpCrunchSDK.HCChatMessage : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
 }
+public struct HCError : Swift.Error, Foundation.CustomNSError, Foundation.LocalizedError {
+  public struct Code : Swift.RawRepresentable, Swift.Hashable, Swift.Sendable, Swift.ExpressibleByStringLiteral, Swift.CustomStringConvertible {
+    public let rawValue: Swift.String
+    public init(rawValue: Swift.String)
+    public init(stringLiteral value: Swift.String)
+    public var description: Swift.String {
+      get
+    }
+    public static let invalidProfile: HelpCrunchSDK.HCError.Code
+    public static let invalidCustomData: HelpCrunchSDK.HCError.Code
+    public static let profileNotWritten: HelpCrunchSDK.HCError.Code
+    public static let contactBlocked: HelpCrunchSDK.HCError.Code
+    public static let sessionClosed: HelpCrunchSDK.HCError.Code
+    public static let anotherIdentity: HelpCrunchSDK.HCError.Code
+    public static let invalidSignature: HelpCrunchSDK.HCError.Code
+    public static let invalidRequest: HelpCrunchSDK.HCError.Code
+    public static let widgetDisabled: HelpCrunchSDK.HCError.Code
+    public static let channelNotFound: HelpCrunchSDK.HCError.Code
+    public static let widgetUnavailable: HelpCrunchSDK.HCError.Code
+    public static let featureUnavailable: HelpCrunchSDK.HCError.Code
+    public static let chatLimitReached: HelpCrunchSDK.HCError.Code
+    public static let emptyText: HelpCrunchSDK.HCError.Code
+    public static let firstMessagePending: HelpCrunchSDK.HCError.Code
+    public static let logoutFailed: HelpCrunchSDK.HCError.Code
+    public static let invalidArguments: HelpCrunchSDK.HCError.Code
+    public static let notInitialized: HelpCrunchSDK.HCError.Code
+    public static let invalidConfiguration: HelpCrunchSDK.HCError.Code
+    public static let timeout: HelpCrunchSDK.HCError.Code
+    public static let networkUnavailable: HelpCrunchSDK.HCError.Code
+    public static let loadFailed: HelpCrunchSDK.HCError.Code
+    public static let sdkUnsupported: HelpCrunchSDK.HCError.Code
+    public static let commandRejected: HelpCrunchSDK.HCError.Code
+    public static let javaScriptFailed: HelpCrunchSDK.HCError.Code
+    public static let userChanged: HelpCrunchSDK.HCError.Code
+    public static let presentationFailed: HelpCrunchSDK.HCError.Code
+    public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+    public typealias RawValue = Swift.String
+    public typealias StringLiteralType = Swift.String
+    public typealias UnicodeScalarLiteralType = Swift.String
+  }
+  public var method: Swift.String {
+    get
+  }
+  public let code: HelpCrunchSDK.HCError.Code
+  public let errors: [Swift.String : Swift.String]?
+  public let reason: Swift.String?
+  public let underlyingError: (any Swift.Error)?
+  public init(_ code: HelpCrunchSDK.HCError.Code, method: Swift.String = "", underlyingError: (any Swift.Error)? = nil, reason: Swift.String? = nil, errors: [Swift.String : Swift.String]? = nil)
+  public static let errorDomain: Swift.String
+  public var errorCode: Swift.Int {
+    get
+  }
+  public var errorUserInfo: [Swift.String : Any] {
+    get
+  }
+  public var errorDescription: Swift.String? {
+    get
+  }
+}
+public enum HCLogLevel : Swift.Int, Swift.Comparable, Swift.Sendable {
+  case none
+  case error
+  case warning
+  case info
+  public static func < (lhs: HelpCrunchSDK.HCLogLevel, rhs: HelpCrunchSDK.HCLogLevel) -> Swift.Bool
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public enum HCWeekday : Swift.String, Swift.CaseIterable, Swift.Sendable {
+  case monday, tuesday, wednesday, thursday, friday, saturday, sunday
+  public init?(rawValue: Swift.String)
+  public typealias AllCases = [HelpCrunchSDK.HCWeekday]
+  public typealias RawValue = Swift.String
+  nonisolated public static var allCases: [HelpCrunchSDK.HCWeekday] {
+    get
+  }
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct HCWorkingDay : Swift.Sendable, Swift.Equatable {
+  public var from: Swift.String
+  public var to: Swift.String
+  public var isEnabled: Swift.Bool
+  public init(from: Swift.String, to: Swift.String, isEnabled: Swift.Bool = true)
+  public static let closed: HelpCrunchSDK.HCWorkingDay
+  public static func == (a: HelpCrunchSDK.HCWorkingDay, b: HelpCrunchSDK.HCWorkingDay) -> Swift.Bool
+}
+public enum HCSwitcherType : Swift.String, Swift.CaseIterable, Swift.Sendable {
+  case team
+  case chat
+  public init?(rawValue: Swift.String)
+  public typealias AllCases = [HelpCrunchSDK.HCSwitcherType]
+  public typealias RawValue = Swift.String
+  nonisolated public static var allCases: [HelpCrunchSDK.HCSwitcherType] {
+    get
+  }
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct HCOperatingHours : Swift.Sendable, Swift.Equatable {
+  public var timezone: Swift.String
+  public var hours: [HelpCrunchSDK.HCWeekday : HelpCrunchSDK.HCWorkingDay]
+  public var switcherType: HelpCrunchSDK.HCSwitcherType
+  public init(timezone: Swift.String, hours: [HelpCrunchSDK.HCWeekday : HelpCrunchSDK.HCWorkingDay], switcherType: HelpCrunchSDK.HCSwitcherType = .team)
+  public static func == (a: HelpCrunchSDK.HCOperatingHours, b: HelpCrunchSDK.HCOperatingHours) -> Swift.Bool
+}
+public struct HCOptions : Swift.Sendable {
+  public let organization: Swift.String
+  public let appId: Swift.String
+  public var chatViewType: HelpCrunchSDK.HCChatViewType?
+  public var knowledgeBaseLocalization: Swift.String?
+  public var widgetColor: UIKit.UIColor?
+  public var widgetLogo: Foundation.URL?
+  public var localization: Swift.String?
+  public var updatesApplicationBadge: Swift.Bool
+  public var logLevel: HelpCrunchSDK.HCLogLevel
+  @_spi(HelpCrunchInternal) public var widgetURL: Foundation.URL?
+  @_spi(HelpCrunchInternal) public var sdkOrigin: Swift.String?
+  @_spi(HelpCrunchInternal) public var isWidgetLoggingEnabled: Swift.Bool
+  public init(organization: Swift.String, appId: Swift.String, chatViewType: HelpCrunchSDK.HCChatViewType? = nil, knowledgeBaseLocalization: Swift.String? = nil, logLevel: HelpCrunchSDK.HCLogLevel = .error)
+}
+public struct HCUser : Swift.Encodable, Swift.Sendable {
+  public var userId: Swift.String?
+  public var name: Swift.String?
+  public var email: Swift.String?
+  public var phone: Swift.String?
+  public var company: Swift.String?
+  public var customData: [Swift.String : HelpCrunchSDK.HCCustomValue]
+  public var signature: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init()
+}
+public enum HCCustomValue : Swift.Encodable, Swift.Sendable, Swift.Equatable, Swift.ExpressibleByStringLiteral, Swift.ExpressibleByIntegerLiteral, Swift.ExpressibleByFloatLiteral, Swift.ExpressibleByBooleanLiteral {
+  case string(Swift.String)
+  case int(Swift.Int)
+  case double(Swift.Double)
+  case bool(Swift.Bool)
+  public init(stringLiteral value: Swift.String)
+  public init(integerLiteral value: Swift.Int)
+  public init(floatLiteral value: Swift.Double)
+  public init(booleanLiteral value: Swift.Bool)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public static func == (a: HelpCrunchSDK.HCCustomValue, b: HelpCrunchSDK.HCCustomValue) -> Swift.Bool
+  public typealias BooleanLiteralType = Swift.Bool
+  public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+  public typealias FloatLiteralType = Swift.Double
+  public typealias IntegerLiteralType = Swift.Int
+  public typealias StringLiteralType = Swift.String
+  public typealias UnicodeScalarLiteralType = Swift.String
+}
+extension Foundation.NSNotification.Name {
+  public static let HCChatClose: Foundation.Notification.Name
+  public static let HCStateChanged: Foundation.Notification.Name
+  public static let HCNewUnreadChat: Foundation.Notification.Name
+  public static let HCChatOpen: Foundation.Notification.Name
+  public static let HCContactBlocked: Foundation.Notification.Name
+  public static let HCAgentMessage: Foundation.Notification.Name
+  public static let HCCustomerMessage: Foundation.Notification.Name
+  public static let HCPreChatFormSubmit: Foundation.Notification.Name
+}
+public enum HCState : Swift.Int, Swift.Sendable {
+  case idle
+  case ready
+  case loading
+  case error
+  case contactBlocked
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public enum HCChatViewType : Swift.String, Swift.Sendable {
+  case chatOnly
+  case chatFirst
+  case kbOnly
+  case kbFirst
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers final public class HelpCrunch {
+  public static let version: Swift.String
+  public static var state: HelpCrunchSDK.HCState {
+    get
+  }
+  public static var lastError: HelpCrunchSDK.HCError? {
+    get
+  }
+  @_Concurrency.MainActor public static func getUnreadChatsNumber() async throws -> Swift.Int
+  public static var unreadChats: _Concurrency.AsyncStream<Swift.Int> {
+    get
+  }
+  public static var stateUpdates: _Concurrency.AsyncStream<HelpCrunchSDK.HCState> {
+    get
+  }
+  public static let stateKey: Swift.String
+  public static let unreadChatsKey: Swift.String
+  public static let blockedKey: Swift.String
+  public static let messageKey: Swift.String
+  public static let userDataKey: Swift.String
+  @_Concurrency.MainActor public static func initialize(with options: HelpCrunchSDK.HCOptions, user: HelpCrunchSDK.HCUser?)
+  public static var isChatVisible: Swift.Bool {
+    get
+  }
+  @_Concurrency.MainActor public static func openChat(from viewController: UIKit.UIViewController? = nil) async
+  @_Concurrency.MainActor public static func closeChat() async
+  @_Concurrency.MainActor public static func sendUserMessage(_ text: Swift.String) async throws
+  @_Concurrency.MainActor public static func trackEvent(_ name: Swift.String, data: [Swift.String : Any]? = nil) async throws
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) public static func updateUser(_ user: HelpCrunchSDK.HCUser) async throws
+  #endif
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) public static func userAuth(_ user: HelpCrunchSDK.HCUser) async throws
+  #endif
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) public static func updateUserData(_ data: [Swift.String : HelpCrunchSDK.HCCustomValue], signature: Swift.String? = nil) async throws
+  #endif
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) public static func registerForRemoteNotifications() async throws
+  #endif
+  public static func setPushToken(_ token: Foundation.Data)
+  public static func setPushToken(_ token: Swift.String)
+  public static func didReceiveRemoteNotification(_ notification: [Swift.AnyHashable : Any])
+  public static func setUseHelpCrunchPushNotificationDelegate(_ isUsed: Swift.Bool)
+  public static func isHelpCrunchNotification(_ notification: [Swift.AnyHashable : Any]) -> Swift.Bool
+  #if compiler(>=5.3) && $AsyncExecutionBehaviorAttributes
+  nonisolated(nonsending) public static func logout() async throws
+  #endif
+  @_Concurrency.MainActor public static func openKBArticle(articleId: Swift.Int, lang: Swift.String? = nil, from controller: UIKit.UIViewController? = nil) async throws
+  @_Concurrency.MainActor public static func openKBArticle(articleId: Swift.String, lang: Swift.String? = nil, from controller: UIKit.UIViewController? = nil) async throws
+  @_Concurrency.MainActor public static func openChatById(_ chatId: Swift.String, from controller: UIKit.UIViewController? = nil) async throws
+  @_Concurrency.MainActor public static func typeUserMessage(_ text: Swift.String? = nil) async throws
+  @_Concurrency.MainActor public static func sendProactiveChatAutoMessage(autoMessageId: Swift.Int, isMuted: Swift.Bool = false) async throws
+  @_Concurrency.MainActor public static func sendProactiveChatAutoMessage(autoMessageId: Swift.String, isMuted: Swift.Bool = false) async throws
+  @_Concurrency.MainActor public static func muteNotificationSound(_ isMuted: Swift.Bool)
+  @_Concurrency.MainActor public static func setLocalization(_ language: Swift.String)
+  @_Concurrency.MainActor public static func setKnowledgeBaseLocalization(_ language: Swift.String)
+  @_Concurrency.MainActor public static func setRtlDirection()
+  @_Concurrency.MainActor public static func setWidgetColor(_ color: UIKit.UIColor)
+  @_Concurrency.MainActor public static func setWidgetLogo(_ url: Foundation.URL)
+  @_Concurrency.MainActor public static func setOperatingHours(_ hours: HelpCrunchSDK.HCOperatingHours) throws
+  @_Concurrency.MainActor public static func setChatViewType(_ type: HelpCrunchSDK.HCChatViewType)
+  @objc deinit
+}
+@available(swift, obsoleted: 1.0)
+@objc(HCState) public enum HCStateObjC : Swift.Int {
+  case idle
+  case ready
+  case loading
+  case error
+  case contactBlocked
+  public init?(rawValue: Swift.Int)
+  @available(swift, obsoleted: 1.0)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@available(swift, obsoleted: 1.0)
+@objc(HCChatViewType) public enum HCChatViewTypeObjC : Swift.Int {
+  case accountSetting
+  case chatOnly
+  case chatFirst
+  case kbOnly
+  case kbFirst
+  public init?(rawValue: Swift.Int)
+  @available(swift, obsoleted: 1.0)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@available(swift, obsoleted: 1.0)
+@objc(HCSwitcherType) public enum HCSwitcherTypeObjC : Swift.Int {
+  case team
+  case chat
+  public init?(rawValue: Swift.Int)
+  @available(swift, obsoleted: 1.0)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@available(swift, obsoleted: 1.0)
+@objc(HCLogLevel) public enum HCLogLevelObjC : Swift.Int {
+  case none
+  case error
+  case warning
+  case info
+  public init?(rawValue: Swift.Int)
+  @available(swift, obsoleted: 1.0)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@available(swift, obsoleted: 1.0)
+@objc(HCOptions) final public class HCOptionsObjC : ObjectiveC.NSObject {
+  @objc final public let organization: Swift.String
+  @objc final public let appId: Swift.String
+  @objc final public var chatViewType: HelpCrunchSDK.HCChatViewTypeObjC
+  @objc final public var knowledgeBaseLocalization: Swift.String?
+  @objc final public var widgetColor: UIKit.UIColor?
+  @objc final public var widgetLogo: Foundation.URL?
+  @objc final public var localization: Swift.String?
+  @objc final public var logLevel: HelpCrunchSDK.HCLogLevelObjC
+  @objc final public var updatesApplicationBadge: Swift.Bool
+  @objc(initWithOrganization:appId:) public init(organization: Swift.String, appId: Swift.String)
+  @objc deinit
+}
+@available(swift, obsoleted: 1.0)
+@objc(HCWorkingDay) final public class HCWorkingDayObjC : ObjectiveC.NSObject {
+  @objc final public var from: Swift.String
+  @objc final public var to: Swift.String
+  @objc(enabled) final public var isEnabled: Swift.Bool
+  @objc public init(from: Swift.String, to: Swift.String, isEnabled: Swift.Bool)
+  @objc convenience public init(from: Swift.String, to: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @available(swift, obsoleted: 1.0)
+@objc(HCUser) final public class HCUserObjC : ObjectiveC.NSObject {
+  @objc final public var userId: Swift.String?
+  @objc final public var name: Swift.String?
+  @objc final public var email: Swift.String?
+  @objc final public var phone: Swift.String?
+  @objc final public var company: Swift.String?
+  @objc final public var customData: [Swift.String : Any]?
+  @objc final public var signature: Swift.String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @available(swift, obsoleted: 1.0)
+@objc(HelpCrunch) final public class HelpCrunchObjC : ObjectiveC.NSObject {
+  @objc(sdkVersion) public static var version: Swift.String {
+    @objc get
+  }
+  @objc public static var state: HelpCrunchSDK.HCStateObjC {
+    @objc get
+  }
+  @objc public static var lastError: Foundation.NSError? {
+    @objc get
+  }
+  @objc(getUnreadChatsNumberWithCompletion:) public static func getUnreadChatsNumber(completion: @escaping (Swift.Int, Foundation.NSError?) -> Swift.Void)
+  @objc public static let errorDomain: Swift.String
+  @objc public static let errorCodeKey: Swift.String
+  @objc public static let errorMethodKey: Swift.String
+  @objc public static let errorFieldsKey: Swift.String
+  @objc public static let stateChangedNotification: Foundation.NSNotification.Name
+  @objc public static let newUnreadChatNotification: Foundation.NSNotification.Name
+  @objc public static let chatOpenNotification: Foundation.NSNotification.Name
+  @objc public static let chatCloseNotification: Foundation.NSNotification.Name
+  @objc public static let agentMessageNotification: Foundation.NSNotification.Name
+  @objc public static let customerMessageNotification: Foundation.NSNotification.Name
+  @objc public static let preChatFormSubmitNotification: Foundation.NSNotification.Name
+  @objc public static let contactBlockedNotification: Foundation.NSNotification.Name
+  @objc public static let stateKey: Swift.String
+  @objc public static let unreadChatsKey: Swift.String
+  @objc public static let blockedKey: Swift.String
+  @objc public static let userDataKey: Swift.String
+  @objc(messageFromNotification:) public static func message(from notification: Foundation.Notification) -> HelpCrunchSDK.HCChatMessageObjC?
+  @objc(initializeWithOptions:user:) public static func initialize(with options: HelpCrunchSDK.HCOptionsObjC, user: HelpCrunchSDK.HCUserObjC?)
+  @objc public static var isChatVisible: Swift.Bool {
+    @objc get
+  }
+  @objc(openChatFromViewController:completion:) public static func openChat(from viewController: UIKit.UIViewController?, completion: (() -> Swift.Void)?)
+  @objc(closeChatWithCompletion:) public static func closeChat(completion: (() -> Swift.Void)?)
+  @objc(openKBArticleWithArticleId:lang:fromViewController:completion:) public static func openKBArticle(articleId: Swift.Int, lang: Swift.String?, from viewController: UIKit.UIViewController?, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(openChatById:fromViewController:completion:) public static func openChatById(_ chatId: Swift.String, from viewController: UIKit.UIViewController?, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(sendProactiveChatAutoMessageWithAutoMessageId:isMuted:completion:) public static func sendProactiveChatAutoMessage(autoMessageId: Swift.Int, isMuted: Swift.Bool, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(typeUserMessage:completion:) public static func typeUserMessage(_ text: Swift.String?, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(muteNotificationSound:) public static func muteNotificationSound(_ isMuted: Swift.Bool)
+  @objc(setLocalization:) public static func setLocalization(_ language: Swift.String)
+  @objc(setKnowledgeBaseLocalization:) public static func setKnowledgeBaseLocalization(_ language: Swift.String)
+  @objc(setRtlDirection) public static func setRtlDirection()
+  @objc(setWidgetColor:) public static func setWidgetColor(_ color: UIKit.UIColor)
+  @objc(setWidgetLogo:) public static func setWidgetLogo(_ url: Foundation.URL)
+  @objc(setChatViewType:) public static func setChatViewType(_ type: HelpCrunchSDK.HCChatViewTypeObjC)
+  @objc(setOperatingHoursWithTimezone:hours:completion:) public static func setOperatingHours(timezone: Swift.String, hours: [Swift.String : HelpCrunchSDK.HCWorkingDayObjC], completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(setOperatingHoursWithTimezone:hours:switcherType:completion:) public static func setOperatingHours(timezone: Swift.String, hours: [Swift.String : HelpCrunchSDK.HCWorkingDayObjC], switcherType: HelpCrunchSDK.HCSwitcherTypeObjC, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(sendUserMessage:completion:) public static func sendUserMessage(_ text: Swift.String, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(trackEvent:completion:) public static func trackEvent(_ name: Swift.String, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(trackEvent:data:completion:) public static func trackEvent(_ name: Swift.String, data: [Swift.String : Any]?, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(updateUser:completion:) public static func updateUser(_ user: HelpCrunchSDK.HCUserObjC, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(updateUserData:completion:) public static func updateUserData(_ data: [Swift.String : Any], completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(updateUserData:signature:completion:) public static func updateUserData(_ data: [Swift.String : Any], signature: Swift.String?, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(userAuth:completion:) public static func userAuth(_ user: HelpCrunchSDK.HCUserObjC, completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(logoutWithCompletion:) public static func logout(completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(registerForRemoteNotificationsWithCompletion:) public static func registerForRemoteNotifications(completion: ((Foundation.NSError?) -> Swift.Void)?)
+  @objc(setPushToken:) public static func setPushToken(_ token: Foundation.Data)
+  @objc(setPushTokenString:) public static func setPushToken(_ token: Swift.String)
+  @objc(didReceiveRemoteNotification:) public static func didReceiveRemoteNotification(_ notification: [Swift.AnyHashable : Any])
+  @objc(isHelpCrunchNotification:) public static func isHelpCrunchNotification(_ notification: [Swift.AnyHashable : Any]) -> Swift.Bool
+  @objc(setUseHelpCrunchPushNotificationDelegate:) public static func setUseHelpCrunchPushNotificationDelegate(_ isUsed: Swift.Bool)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(swift, obsoleted: 1.0)
+@objc(HCChatMessage) final public class HCChatMessageObjC : ObjectiveC.NSObject {
+  @objc final public let chat: Swift.String?
+  @objc final public let messageId: Swift.String?
+  @objc final public let cid: Swift.String?
+  @objc final public let authorName: Swift.String?
+  @objc final public let text: Swift.String?
+  @objc final public let time: Foundation.Date?
+  @objc final public let file: Any?
+  @objc deinit
+}
+extension HelpCrunchSDK.HCLogLevel : Swift.Hashable {}
+extension HelpCrunchSDK.HCLogLevel : Swift.RawRepresentable {}
+extension HelpCrunchSDK.HCWeekday : Swift.Equatable {}
+extension HelpCrunchSDK.HCWeekday : Swift.Hashable {}
+extension HelpCrunchSDK.HCWeekday : Swift.RawRepresentable {}
+extension HelpCrunchSDK.HCSwitcherType : Swift.Equatable {}
+extension HelpCrunchSDK.HCSwitcherType : Swift.Hashable {}
+extension HelpCrunchSDK.HCSwitcherType : Swift.RawRepresentable {}
+extension HelpCrunchSDK.HCState : Swift.Equatable {}
+extension HelpCrunchSDK.HCState : Swift.Hashable {}
+extension HelpCrunchSDK.HCState : Swift.RawRepresentable {}
+extension HelpCrunchSDK.HCChatViewType : Swift.Equatable {}
+extension HelpCrunchSDK.HCChatViewType : Swift.Hashable {}
+extension HelpCrunchSDK.HCChatViewType : Swift.RawRepresentable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCStateObjC : Swift.Equatable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCStateObjC : Swift.Hashable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCStateObjC : Swift.RawRepresentable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCChatViewTypeObjC : Swift.Equatable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCChatViewTypeObjC : Swift.Hashable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCChatViewTypeObjC : Swift.RawRepresentable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCSwitcherTypeObjC : Swift.Equatable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCSwitcherTypeObjC : Swift.Hashable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCSwitcherTypeObjC : Swift.RawRepresentable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCLogLevelObjC : Swift.Equatable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCLogLevelObjC : Swift.Hashable {}
+@available(swift, obsoleted: 1.0)
+extension HelpCrunchSDK.HCLogLevelObjC : Swift.RawRepresentable {}
