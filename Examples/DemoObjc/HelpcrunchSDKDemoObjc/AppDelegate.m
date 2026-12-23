@@ -13,7 +13,9 @@ static NSString * const AppId = @"";
     user.userId = @"testId";
     user.name = @"SDK Test User";
     user.company = @"Company LTD";
-    user.customData = @{@"plan": @"pro", @"seats": @5};
+    // Create the attributes first: HelpCrunch settings → Contacts → Custom attributes. With a key that has none,
+    // or a value of another type, no field of the user is saved (InvalidCustomData).
+    // user.customData = @{@"plan": @"pro", @"seats": @5};
     // With identity verification on, the signature your backend computes for this user:
     // user.signature = signatureFromYourBackend;
 

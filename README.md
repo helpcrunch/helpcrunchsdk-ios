@@ -94,6 +94,12 @@ try await HelpCrunch.updateUserData(["plan": "team"])   // add to the custom dat
 try await HelpCrunch.logout()                   // the person signs out
 ```
 
+Each key of `customData` needs a custom attribute of the same type, created first in HelpCrunch settings →
+Contacts → Custom attributes. With an unknown key (`UnknownKey`) or a value of another type (e.g.
+`InvalidInteger`) nothing of the user is saved, the other fields included, but the person is still signed in.
+`userAuth`, `updateUser` and `updateUserData` throw `InvalidCustomData` with the refused keys in `errors`;
+`initialize` does not throw: `lastError` is `InvalidCustomData` (`method` `"initialize"`).
+
 `userAuth` needs a `userId`; another `userId` is another person with their own chats. `updateUser` keeps the
 fields that are `nil`. An invalid user throws `InvalidProfile` (`InvalidCustomData` for the custom data) and
 nothing is sent. The user of `initialize` with an `email` that is not an address starts without it:
